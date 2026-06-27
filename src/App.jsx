@@ -47,7 +47,7 @@ export default function App() {
       <section id="apresentacao" className="section-apresentacao">
         <h1 className="titulo-principal">Direito em Versos e História</h1>
         <p className="texto-apresentacao">
-          Uma iniciativa dedicada à convergência entre a tradição cultural da literatura de cordel e a salvaguarda da memória documental jurídica do país.
+          Uma iniciativa dedicada à convergência entre a riqueza cultural da literatura de cordel e a salvaguarda metódica da memória jurídica documental brasileira.
         </p>
         <div className="poesia-container">
           <div className="poesia-cordel">
@@ -96,8 +96,8 @@ export default function App() {
       {/* SEÇÃO D: FORMULÁRIO DE ACESSO */}
       <section id="solicitacao" className="section-solicitacao">
         <div className="formulario-card">
-          <h2 className="titulo-secao">Solicitar Acesso a Documentos</h2>
-          <p>Preencha os critérios de requisição abaixo para obter permissão de análise ou cópias digitais dos arquivos restritos.</p>
+          <h2 className="titulo-secao">Requerimento de Acesso</h2>
+          <p className="sub-formulario">Preencha a ficha oficial abaixo para solicitar permissão de análise ou cópias digitais do acervo documental restrito.</p>
           
           <form onSubmit={handleSubmit} className="form-cordel">
             <div className="form-grupo">
@@ -114,7 +114,7 @@ export default function App() {
             </div>
 
             <div className="form-grupo">
-              <label htmlFor="email">E-mail Institucional / Contato</label>
+              <label htmlFor="email">E-mail </label>
               <input 
                 id="email"
                 type="email" 
@@ -127,12 +127,12 @@ export default function App() {
             </div>
 
             <div className="form-grupo">
-              <label htmlFor="documento">Documento solicitado ou Linha de Pesquisa</label>
+              <label htmlFor="documento">Documento Solicitado / Código do Acervo</label>
               <input 
                 id="documento"
                 type="text" 
                 name="documento" 
-                placeholder="Ex: Manuscrito Específico ou Autos de Ano X" 
+                placeholder="Ex: Manuscrito Específico ou Autos Judiciais de Ano X" 
                 value={formData.documento} 
                 onChange={handleInputChange} 
                 required 
@@ -141,12 +141,12 @@ export default function App() {
             </div>
 
             <div className="form-grupo">
-              <label htmlFor="motivo">Finalidade de Uso / Justificativa Acadêmica</label>
+              <label htmlFor="motivo">Justificativa de Pesquisa Acadêmica</label>
               <textarea 
                 id="motivo"
                 name="motivo" 
                 rows="5" 
-                placeholder="Descreva detalhadamente o escopo científico ou prático da consulta..."
+                placeholder="Descreva detalhadamente o escopo científico ou prático de sua consulta..."
                 value={formData.motivo} 
                 onChange={handleInputChange} 
                 required 
@@ -154,7 +154,7 @@ export default function App() {
             </div>
 
             <button type="submit" className="btn-enviar">
-              Registrar Solicitação
+              Protocolar Solicitação
             </button>
           </form>
         </div>
@@ -162,7 +162,7 @@ export default function App() {
 
       {/* FOOTER */}
       <footer className="footer-cordel">
-        <p>© 2026 Projeto Cordel Jurídico - Todos os direitos reservados à preservação histórica.</p>
+        <p>© 2026 Projeto Cordel Jurídico - Arquivo Almachio Diniz. Desenvolvido para salvaguarda e difusão histórica.</p>
       </footer>
 
     </div>

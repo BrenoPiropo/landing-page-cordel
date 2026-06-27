@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Texturina:ital,opsz,wght@0,12..72,400;0,12..72,600;0,12..72,800;1,12..72,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
 
-/* --- RESET & COMPORTAMENTO DO SISTEMA --- */
+/* --- RESET & UX BASICS --- */
 * {
   box-sizing: border-box;
   padding: 0;
@@ -11,63 +11,68 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  --cordel-red: #A82929; 
+  --cordel-yellow: #F39C12; 
+  --cordel-dark: #1C1A17;
+  --cordel-cream: #FAF5EB;
+  --cordel-paper: #FFFFFF;
+}
+
 body {
   max-width: 100vw;
   overflow-x: hidden;
-  background-color: #FAF6EE; /* Tom sutil de papel premium */
-  color: #1A1A1A;
-  font-family: 'Texturina', serif;
+  background-color: var(--cordel-cream); 
+  color: var(--cordel-dark);
+  font-family: 'Plus Jakarta Sans', sans-serif;
   -webkit-font-smoothing: antialiased;
+  
+  /* Textura de prensa de papel antiga */
+  background-image: radial-gradient(rgba(28, 26, 23, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
 }
 
-:root {
-  --cordel-red: #A32A2A; 
-  --cordel-yellow: #F1C40F; 
-  --cordel-dark: #111111;
-  --cordel-light: #FAF6EE;
-}
-
-/* --- TIPOGRAFIA EDITORIAL --- */
-h1, h2, h3 {
-  font-family: 'Texturina', serif;
-  font-weight: 800;
+/* --- TIPOGRAFIA EDITORIAL PREMIUM --- */
+h1, h2, h3, .poesia-cordel {
+  font-family: 'Fraunces', serif;
+  font-weight: 900;
   line-height: 1.1;
   color: var(--cordel-dark);
 }
 
-p, label, input, textarea, a {
-  font-family: 'Space Grotesk', sans-serif;
+p, label, input, textarea, a, button {
+  font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
-/* --- INTERRUPTORES DE SEÇÃO (MOLDURAS E CORDEL) --- */
+/* --- COMPONENTES VISUAIS --- */
 .app-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 
-/* Header Premium */
+/* Header Estilo Galeria Artística */
 .header-cordel {
   display: flex;
   justify-content: space-between;
   align-items: center;
   padding: 24px 8%;
-  background-color: var(--cordel-light);
-  border-bottom: 3px solid var(--cordel-dark);
+  background-color: var(--cordel-cream);
+  border-bottom: 4px solid var(--cordel-dark);
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
 .logo-container img {
-  max-height: 50px;
+  max-height: 48px;
   width: auto;
   display: block;
 }
 
 .nav-cordel {
   display: flex;
-  gap: 35px;
+  gap: 40px;
   align-items: center;
 }
 
@@ -75,142 +80,137 @@ p, label, input, textarea, a {
   color: var(--cordel-dark);
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   position: relative;
   transition: color 0.2s ease;
 }
 
-.nav-link::after {
-  content: '';
-  position: absolute;
-  width: 0;
-  height: 2px;
-  bottom: -4px;
-  left: 0;
-  background-color: var(--cordel-red);
-  transition: width 0.2s ease;
-}
-
-.nav-link:hover::after {
-  width: 100%;
+.nav-link:hover {
+  color: var(--cordel-red);
 }
 
 .nav-btn {
   background-color: var(--cordel-dark);
-  color: var(--cordel-light);
-  padding: 12px 24px;
+  color: var(--cordel-cream);
+  padding: 12px 28px;
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 1px;
-  font-size: 0.8rem;
+  letter-spacing: 1.5px;
+  font-size: 0.75rem;
   border: 2px solid var(--cordel-dark);
-  transition: all 0.2s ease;
+  box-shadow: 4px 4px 0px var(--cordel-red);
+  transition: all 0.2s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .nav-btn:hover {
-  background-color: var(--cordel-red);
-  border-color: var(--cordel-red);
-  color: #fff;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--cordel-red);
 }
 
-/* Transição de Bloco Estilo Xilo */
+/* Divisores de Seção estilo Entalhe em Madeira */
 .divisor-transicao {
-  height: 40px;
-  background-image: linear-gradient(45deg, var(--cordel-dark) 25%, transparent 25%), 
-                    linear-gradient(-45deg, var(--cordel-dark) 25%, transparent 25%);
-  background-size: 20px 40px;
-  background-repeat: repeat-x;
-  margin: 40px 0;
-  opacity: 0.85;
+  height: 24px;
+  background-image: repeating-linear-gradient(45deg, var(--cordel-dark), var(--cordel-dark) 4px, transparent 4px, transparent 20px);
+  margin: 60px 8%;
+  opacity: 0.4;
 }
 
-/* --- SEÇÕES --- */
+/* --- SEÇÕES DE CONTEÚDO --- */
 .section-apresentacao {
-  padding: 120px 8% 80px 8%;
+  padding: 100px 8% 60px 8%;
   text-align: center;
-  max-width: 1000px;
+  max-width: 950px;
   margin: 0 auto;
 }
 
 .titulo-principal {
-  font-size: 4rem;
+  font-size: 4.5rem;
   color: var(--cordel-red);
-  margin-bottom: 30px;
-  letter-spacing: -1px;
+  margin-bottom: 24px;
+  letter-spacing: -1.5px;
 }
 
 .texto-apresentacao {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   line-height: 1.8;
-  color: #333;
-  margin-bottom: 50px;
+  color: #3A3732;
+  margin-bottom: 48px;
+  font-weight: 400;
 }
 
+/* Bloco de Cordel Premium */
 .poesia-container {
   display: inline-block;
-  background: #fff;
-  padding: 40px 60px;
-  border: 4px solid var(--cordel-dark);
+  background: var(--cordel-paper);
+  padding: 40px 80px;
+  border: 2px solid var(--cordel-dark);
+  box-shadow: 12px 12px 0px rgba(28, 26, 23, 0.04);
   position: relative;
 }
 
-/* Detalhe de canto geométrico simulando prensa antiga */
 .poesia-container::before {
   content: '';
   position: absolute;
-  top: 4px; left: 4px; right: 4px; bottom: 4px;
-  border: 1px solid var(--cordel-dark);
+  top: 6px; left: 6px; right: 6px; bottom: 6px;
+  border: 1px dashed var(--cordel-dark);
+  opacity: 0.5;
   pointer-events: none;
 }
 
 .poesia-cordel {
-  font-family: 'Texturina', serif;
   font-style: italic;
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   line-height: 1.8;
   color: var(--cordel-dark);
 }
 
-/* Grades de Conteúdo */
+/* Grades Gerais */
 .section-conteudo {
-  padding: 100px 8%;
+  padding: 80px 8%;
 }
 
 .grid-conteudo {
-  max-width: 1100px;
+  max-width: 1140px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 80px;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 100px;
   align-items: center;
 }
 
 .titulo-secao {
-  font-size: 2.5rem;
+  font-size: 2.8rem;
   color: var(--cordel-dark);
-  margin-bottom: 24px;
+  margin-bottom: 28px;
+  letter-spacing: -0.5px;
 }
 
 .texto-secao {
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   line-height: 1.8;
-  color: #444;
+  color: #4A453F;
 }
 
-/* Moldura Limpa de Galeria */
+/* Moldura de Xilogravura */
 .borda-cordel {
-  border: 6px solid var(--cordel-dark);
-  background-color: #fff;
-  padding: 12px;
-  box-shadow: 12px 12px 0px rgba(17, 11, 11, 0.05);
+  border: 4px solid var(--cordel-dark);
+  background-color: var(--cordel-paper);
+  padding: 16px;
+  box-shadow: 16px 16px 0px var(--cordel-dark);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.borda-cordel:hover {
+  transform: scale(1.02);
+  box-shadow: 20px 20px 0px var(--cordel-red);
 }
 
 .container-imagem {
   overflow: hidden;
-  height: 380px;
+  height: 400px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -222,119 +222,146 @@ p, label, input, textarea, a {
   object-fit: contain;
 }
 
-/* --- FORMULÁRIO DE ACESSO (CORRIGIDO E SEGURO) --- */
+/* --- RECONSTRUÇÃO DO FORMULÁRIO (UX PREMIUM & FUNCIONAL) --- */
 .section-solicitacao {
   padding: 100px 8%;
   background-color: var(--cordel-dark);
-  color: var(--cordel-light);
+  display: flex;
+  justify-content: center;
 }
 
+/* Card estilo Ficha Cadastral Antiga / Papel Timbrado */
 .formulario-card {
-  max-width: 650px;
-  margin: 0 auto;
+  background-color: var(--cordel-paper);
+  padding: 60px;
+  max-width: 750px;
+  width: 100%;
+  border: 3px double var(--cordel-dark);
+  outline: 12px solid var(--cordel-paper);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
 }
 
 .formulario-card .titulo-secao {
-  color: var(--cordel-yellow);
+  color: var(--cordel-red);
+  text-align: center;
+  margin-bottom: 12px;
 }
 
-.formulario-card p {
-  margin-bottom: 40px;
-  font-size: 1.1rem;
-  opacity: 0.9;
+.sub-formulario {
+  text-align: center;
+  margin-bottom: 48px;
+  font-size: 1.05rem;
+  color: #555;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
 }
 
 .form-cordel {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 32px;
 }
 
 .form-grupo {
   display: flex;
   flex-direction: column;
-  position: relative;
 }
 
 .form-grupo label {
-  font-weight: 700;
-  font-size: 0.8rem;
+  font-weight: 800;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 1.5px;
-  margin-bottom: 10px;
-  color: var(--cordel-light);
+  margin-bottom: 12px;
+  color: var(--cordel-dark);
 }
 
-/* inputs limpos de interferências ou transformações que quebram o foco */
+/* Inputs claros, focáveis e totalmente livres de bloqueios de clique */
 .form-grupo input,
 .form-grupo textarea {
   width: 100%;
   padding: 16px;
-  border: 2px solid rgba(250, 246, 238, 0.3);
-  background-color: transparent;
-  font-size: 1rem;
-  color: #fff !important; /* Garante visibilidade do texto */
+  border: 2px solid #D1C9BC;
+  background-color: #FCFBF7;
+  font-size: 1.05rem;
+  color: var(--cordel-dark) !important;
   border-radius: 0;
-  transition: border-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .form-grupo textarea {
   resize: vertical;
 }
 
-/* Foco estático e seguro - Sem quebras de digitação */
+/* Estado de Foco Nítido */
 .form-grupo input:focus,
 .form-grupo textarea:focus {
   outline: none;
-  border-color: var(--cordel-yellow);
+  border-color: var(--cordel-dark);
+  background-color: var(--cordel-paper);
+  box-shadow: 4px 4px 0px var(--cordel-yellow);
 }
 
+/* Botão Estilo Prensa Tipográfica */
 .btn-enviar {
-  background-color: var(--cordel-yellow);
-  color: var(--cordel-dark);
-  padding: 18px;
+  background-color: var(--cordel-red);
+  color: var(--cordel-paper);
+  padding: 20px;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 2px;
-  border: none;
+  border: 2px solid var(--cordel-dark);
   cursor: pointer;
-  margin-top: 15px;
-  transition: background-color 0.2s ease;
+  margin-top: 20px;
+  box-shadow: 6px 6px 0px var(--cordel-dark);
+  transition: all 0.1s ease;
 }
 
 .btn-enviar:hover {
-  background-color: #fff;
-  color: var(--cordel-dark);
+  background-color: var(--cordel-dark);
+  color: var(--cordel-cream);
+  box-shadow: 8px 8px 0px var(--cordel-yellow);
+}
+
+.btn-enviar:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px var(--cordel-dark);
 }
 
 /* --- FOOTER --- */
 .footer-cordel {
-  background-color: #090909;
-  color: rgba(250, 246, 238, 0.5);
+  background-color: #0E0D0C;
+  color: rgba(250, 245, 235, 0.4);
   text-align: center;
-  padding: 40px;
+  padding: 48px;
   font-size: 0.85rem;
-  border-top: 1px solid rgba(250, 246, 238, 0.1);
+  letter-spacing: 0.5px;
+  border-top: 2px solid var(--cordel-dark);
 }
 
-/* --- MOBILE RESPONSIVO --- */
-@media (max-width: 900px) {
+/* --- RESPONSIVIDADE --- */
+@media (max-width: 960px) {
   .grid-conteudo {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 50px;
   }
   .titulo-principal {
-    font-size: 2.8rem;
+    font-size: 3rem;
   }
   .header-cordel {
-    padding: 20px;
+    padding: 24px 4%;
     flex-direction: column;
-    gap: 20px;
+    gap: 24px;
   }
   .nav-cordel {
-    gap: 20px;
+    gap: 24px;
     flex-wrap: wrap;
     justify-content: center;
+  }
+  .formulario-card {
+    padding: 40px 24px;
   }
 }
